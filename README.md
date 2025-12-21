@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+# Calculadora de Propinas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web desarrollada con **React + TypeScript** que permite calcular el total de una cuenta incluyendo propina, seleccionar porcentajes personalizados y gestionar pedidos de forma clara e interactiva.
 
-Currently, two official plugins are available:
+Este proyecto está pensado como una práctica de **componentes, manejo de estado, hooks personalizados y tipado fuerte con TypeScript**, siguiendo una estructura limpia y escalable.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Tecnologías utilizadas
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- **React**
+- **TypeScript**
+- **Vite**
+- **Tailwind CSS**
+- **pnpm** (gestor de dependencias)
+- Arquitectura basada en componentes
+- Hooks personalizados
 
-## Expanding the ESLint configuration
+> Tailwind CSS es utilizado como framework de estilos para un desarrollo rápido, consistente y responsivo.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Estructura del proyecto
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+src/
+│
+├── components/        # Componentes reutilizables de la interfaz
+│   ├── MenuItem.tsx
+│   ├── OrderContents.tsx
+│   ├── OrderTotals.tsx
+│   └── TipPercentageForm.tsx
+│
+├── data/              # Datos simulados
+│   └── db.ts
+│
+├── helpers/           # Funciones auxiliares
+│   └── index.ts
+│
+├── hooks/             # Hooks personalizados
+│   └── useOrder.ts
+│
+├── types/             # Types TypeScript
+│   └── index.ts
+│
+├── App.tsx            # Componente principal
+├── main.tsx           # Punto de entrada
+└── index.css          # Estilos globales
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Funcionalidades
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Agregar productos al pedido
+- Eliminar productos del pedido
+- Calcular subtotal automáticamente
+- Seleccionar porcentaje de propina
+- Calcular total a pagar en tiempo real
+- Manejo de estado centralizado con hook personalizado
+
+---
+
+## Hook personalizado
+
+El proyecto utiliza un hook personalizado `useOrder` para:
+
+- Gestionar el estado del pedido
+- Calcular totales
+- Centralizar la lógica del negocio
+- Mantener los componentes limpios y reutilizables
+
+## Optimización de rendimiento
+
+El proyecto utiliza `useMemo` para optimizar cálculos derivados del estado, como el subtotal, la propina y el total del pedido.
+
+Estos valores solo se recalculan cuando cambian sus dependencias, evitando ejecuciones innecesarias en cada render y mejorando el rendimiento general de la aplicación.
